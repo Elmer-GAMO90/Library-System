@@ -1,0 +1,16 @@
+services:
+  postgres:
+    container_name: postgress_db
+    image: postgres:latest
+    restart: unless-stopped
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_USER: biblioteca
+      POSTGRES_PASSWORD: biblioteca123
+      POSTGRES_DB: biblioteca_db
+    volumes:
+      - biblioteca_data:/var/lib/postgresql/data
+
+volumes:
+  biblioteca_data:
